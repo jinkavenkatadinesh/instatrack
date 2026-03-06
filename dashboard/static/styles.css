@@ -1,0 +1,139 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    padding: 20px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    background-color: white;
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: 0 0 14px #ccc;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+label {
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+}
+
+input[type="text"], select {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    margin-top: 5px;
+}
+
+button[type="submit"], .complete-btn, .contact-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    margin-bottom: 10px;
+}
+
+button[type="submit"]:hover, .complete-btn:hover, .contact-btn:hover {
+    background-color: #0056b3;
+}
+
+.summary-output {
+    background-color: #e9f5f8;
+    border-left: 6px solid #007bff;
+    padding: 16px 20px;
+    border-radius: 5px;
+    font-family: 'Courier New', Courier, monospace;
+    white-space: pre-wrap;
+    color: #0a3d62;
+    font-weight: 600;
+    position: relative;
+}
+
+.status {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: orange;
+    cursor: default;
+    user-select: none;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.progress-bar-wrapper {
+    width: 100%;
+    height: 16px;
+    background-color: #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #007bff;
+    transition: width 0.5s ease;
+    border-radius: 8px;
+}
+
+.contact-btn {
+    background-color: #28a745;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.contact-btn:hover {
+    background-color: #1e7e34;
+}
+
+/* Highlight ETA when less than 15 minutes */
+#eta-countdown.urgent {
+    color: red;
+    font-weight: 700;
+    animation: urgentFlash 1s infinite alternate;
+}
+
+@keyframes urgentFlash {
+    from { opacity: 1; }
+    to { opacity: 0.4; }
+}
+
+#arrival-indicator {
+    font-size: 2rem;
+    margin-top: 10px;
+    display: none;
+}

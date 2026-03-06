@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>InstaTrack Delivery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap');
+:root {
+  --bg-gradient: linear-gradient(135deg, #a3c9e7 0%, #f7f9fb 60%, #ffd6a3 100%);
+  --card-bg: rgba(255,255,255,0.98);
+  --input-bg: #f3f9ff;
+  --input-border: #aad4fa;
+  --input-focus: #fff8ef;
+  --accent: #3bbded;
+  --accent2: #ffa950;
+  --header-color: #2976bd;
+  --text-main: #244072;
+  --label: #2976bd;
+  --status: #ffa950;
+  --summary-label: #389ee7;
+  --summary-value: #2e4873;
+  --card-shadow: 0 4px 24px #afcbe421, 0 4px 20px #ffd6a331;
+  --focus-outline: 3px solid #3bbded;
+}
+html, body {
+  margin: 0; padding: 0;
+  min-height: 100vh; height: 100%;
+  width: 100vw;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  font-family: 'Poppins', sans-serif;
+  display: flex; flex-direction: column; align-items: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+header {
+  width: 100vw;
+  max-width: 1200px;
+  padding: 2.6rem 2rem 1rem 2rem;
+  font-size: 2.7rem; font-weight: 700;
+  color: var(--header-color);
+  text-align: left;
+  letter-spacing: 1.5px;
+  background: transparent;
+  margin-bottom: 0.8rem;
+  box-sizing: border-box;
+}
+.profile-bar {
+  width: 100vw;
+  max-width: 1200px;
+  display: flex; justify-content: flex-end; align-items: center;
+  position: relative;
+  background: transparent;
+  margin-bottom: 24px;
+  margin-top: -4.5rem;
+  padding: 0 2rem 0 0;
+  z-index: 10;
+  box-sizing: border-box;
+}
+.profile-icon {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--card-bg);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: 2.5px solid var(--accent2);
+  box-shadow: var(--card-shadow);
+  margin-top: 50px;
+  margin-right: 18px;
+  transition: background 0.3s, border-color 0.3s;
+}
+.profile-icon:hover,
+.profile-icon:focus-visible {
+  background: #fffdeb;
+  border-color: var(--accent);
+  outline-offset: 2px;
+  outline: var(--focus-outline);
+}
+.profile-dropdown {
+  position: absolute; top: 58px; right: 20px;
+  background: var(--card-bg);
+  border-radius: 14px;
+  display: none;
+  flex-direction: column;
+  min-width: 170px;
+  border: 1.5px solid var(--accent2);
+  box-shadow: var(--card-shadow);
+  z-index: 90;
+  transition: opacity 0.18s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+.profile-dropdown.show {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+  animation: fadeInDropdown 0.18s ease forwards;
+}
+@keyframes fadeInDropdown {
+  from { opacity: 0; transform: translateY(-8px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+.profile-dropdown a {
+  padding: 15px 26px;
+  color: var(--accent);
+  background: none;
+  font-size: 1.09rem;
+  text-decoration: none;
+  border: none;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background 0.16s, color 0.18s;
+  display: block;
+}
+.profile-dropdown a:hover,
+.profile-dropdown a:focus-visible,
+.profile-dropdown a.active {
+  background: var(--accent2);
+  color: #fff;
+  outline-offset: 2px;
+  outline: var(--focus-outline);
+}
+.zoom-wrapper {
+  transform-origin: top left;
+}
+/* Container of form and output side by side */
+.main-container {
+  width: 100vw;
+  max-width: 1100px;
+  box-sizing: border-box;
+  margin: 0 auto 28px auto;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 30px;
+}
+.form-card-side {
+  background: var(--card-bg);
+  border-radius: 17px;
+  box-shadow: var(--card-shadow);
+  padding: 2.8rem 2.2rem;
+  width: 100%;
+  max-width: 600px;
+  border: 1.2px solid #d0e6fa;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  box-sizing: border-box;
+}
+.output-card-side {
+  background: var(--card-bg);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid #d3eefd;
+  width: 100%;
+  max-width: 600px;
+  padding: 2.8rem 2.2rem 2.4rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+}
+.status.in-progress {
+  color: var(--status);
+  font-weight: 700;
+  font-size: 1.23rem;
+}
+#eta-countdown {
+  color: var(--status);
+  font-size: 1.16rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1.13rem;
+  border-radius: 8px;
+}
+.summary-label {
+  font-weight: 700;
+  color: var(--summary-label);
+  min-width: 160px;
+  letter-spacing: 0.01em;
+}
+.summary-value {
+  font-weight: 500;
+  color: var(--summary-value);
+  text-align: left;
+  flex: 1;
+  white-space: pre-line;
+}
+.button-card-bottom {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid #d3eefd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+form label {
+  font-size: 1.10rem;
+  font-weight: 700;
+  color: var(--label);
+  margin-bottom: 0.14rem;
+  display: block;
+}
+form input, form select, textarea {
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 9px;
+  padding: 14px 18px;
+  font-size: 1.13rem;
+  color: var(--text-main);
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.18s, background 0.13s;
+  width: 100%;
+}
+form input:focus, form select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent2);
+  background: var(--input-focus);
+  box-shadow: 0 0 5px var(--accent2);
+}
+form button, .complete-btn {
+  width: 100%;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.16rem;
+  border: none;
+  padding: 1.09rem 0;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  letter-spacing: 0.04em;
+  transition: background 0.18s;
+}
+form button:hover, .complete-btn:hover,
+form button:focus-visible, .complete-btn:focus-visible {
+  background: linear-gradient(90deg, var(--accent2) 20%, var(--accent) 100%);
+  outline-offset: 3px;
+  outline: var(--focus-outline);
+}
+footer {
+  width: 100vw;
+  max-width: 1200px;
+  text-align: center;
+  font-size: 1.13rem;
+  font-family: 'Poppins', sans-serif;
+  color: #3bbded;
+  padding: 36px 0 20px 0;
+  background: transparent;
+  box-sizing: border-box;
+}
+/* Responsive stacking on narrow screens */
+@media (max-width:1080px) {
+  .zoom-wrapper {
+    transform: none !important;
+  }
+  .main-container {
+    width: 100vw;
+    max-width: none;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+  .form-card-side, .output-card-side {
+    max-width: 90vw;
+    width: 100%;
+  }
+  form button, .complete-btn {
+    width: 100%;
+  }
+}
+@media (max-width:700px) {
+  header { font-size: 2rem; }
+  .main-container { padding: 0 2vw; }
+  .form-card-side, .output-card-side, .button-card-bottom { padding:1.1rem 5vw; }
+  .summary-row { font-size: 1.01rem; }
+}
+</style>
+</head>
+<body>
+<header role="banner">InstaTrack Delivery</header>
+<nav class="profile-bar" role="navigation" aria-label="User profile navigation">
+  <button class="profile-icon" id="profileIcon" aria-haspopup="true" aria-controls="profileDropdown" aria-expanded="false" aria-label="User profile menu toggle" type="button">
+    <svg width="28" height="28" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="10" cy="7.2" r="4.1" stroke="#ffa950" stroke-width="1.4" fill="#eff5fb"/>
+      <ellipse cx="10" cy="14.8" rx="6.2" ry="3.3" stroke="#3bbded" stroke-width="1.4" fill="#ecf8fe"/>
+    </svg>
+  </button>
+  <div class="profile-dropdown" id="profileDropdown" role="menu" aria-label="Profile dropdown menu" tabindex="-1">
+    <a href="{{ url_for('profile') }}" role="menuitem" tabindex="-1">Profile</a>
+    <a href="{{ url_for('dashboard') }}" role="menuitem" tabindex="-1">Delivery</a>
+    <a href="{{ url_for('about') }}" role="menuitem" tabindex="-1">About</a>
+    <a href="{{ url_for('aboutus') }}" role="menuitem" tabindex="-1">About Us</a>
+  </div>
+</nav>
+<div class="zoom-wrapper">
+  <main class="main-container" role="main">
+    <section class="form-card-side" aria-labelledby="formTitle">
+      <h2 id="formTitle" class="sr-only">Delivery Submission Form</h2>
+      <form method="POST" autocomplete="off" aria-describedby="formInstructions">
+        <div id="formInstructions" class="sr-only">Enter origin, destination, and delivery service, then submit the form.</div>
+        <label for="origin-input">Enter origin (latitude, longitude OR city):</label>
+        <input id="origin-input" type="text" name="origin" required autocomplete="off" />
+        <label for="destination-input">Enter destination (latitude, longitude OR city):</label>
+        <input id="destination-input" type="text" name="destination" required autocomplete="off" />
+        <label for="delivery-service-select">Delivery Service:</label>
+        <select id="delivery-service-select" name="delivery_service" required>
+          <option value="">Select delivery service</option>
+          <option value="food delivery">Food Delivery</option>
+          <option value="flipkart">Flipkart</option>
+          <option value="amazon service">Amazon Service</option>
+          <option value="uber">Uber</option>
+        </select>
+        <button type="submit">Submit Delivery</button>
+      </form>
+    </section>
+    {% if summary %}
+    <section class="output-card-side" aria-live="polite" aria-atomic="true" aria-label="Delivery summary">
+      <div class="status in-progress" role="status" aria-live="assertive" aria-atomic="true">● In Progress</div>
+      <div id="eta-countdown" aria-live="assertive" aria-atomic="true" role="timer">
+        Estimated Arrival In: <span id="countdown">Calculating...</span>
+      </div>
+      <ul class="summary-list" id="summary-text">
+        <li class="summary-row"><span class="summary-label">Tracking Number:</span><span class="summary-value">{{ summary.tracking_number }}</span></li>
+        <li class="summary-row"><span class="summary-label">Origin:</span><span class="summary-value">{{ summary.origin_city }}<br>({{ summary.origin_coordinates[0] }}, {{ summary.origin_coordinates[1] }})</span></li>
+        <li class="summary-row"><span class="summary-label">Destination:</span><span class="summary-value">{{ summary.destination_city }}<br>({{ summary.destination_coordinates[0] }}, {{ summary.destination_coordinates[1] }})</span></li>
+        <li class="summary-row"><span class="summary-label">Predicted ETA:</span><span class="summary-value">{{ summary.predicted_eta_str }}</span></li>
+        <li class="summary-row"><span class="summary-label">Start Time:</span><span class="summary-value">{{ summary.start_time }} {{ summary.start_date }}</span></li>
+        <li class="summary-row"><span class="summary-label">Arrival Time:</span><span class="summary-value">{{ summary.eta_time }} {{ summary.arrival_date }}</span></li>
+        <li class="summary-row"><span class="summary-label">Distance:</span><span class="summary-value">{{ summary.distance_km }}</span></li>
+        <li class="summary-row"><span class="summary-label">Travel Time:</span><span class="summary-value">{{ summary.travel_time_str }}</span></li>
+      </ul>
+      
+      <div class="button-card-bottom">
+        <form method="POST" action="{{ url_for('complete_delivery', delivery_id=summary.delivery_id) }}">
+          <button type="submit" class="complete-btn">Complete Delivery</button>
+        </form>
+      </div>
+    </section>
+    {% endif %}
+  </main>
+</div>
+<footer role="contentinfo">Developed by InstaTrack Team.</footer>
+<script>
+// Profile dropdown
+const profileIcon = document.getElementById('profileIcon');
+const profileDropdown = document.getElementById('profileDropdown');
+let dropdownShown = false;
+function toggleDropdown() {
+  dropdownShown = !dropdownShown;
+  profileDropdown.classList.toggle('show', dropdownShown);
+  profileIcon.setAttribute('aria-expanded', dropdownShown.toString());
+  if (dropdownShown) {
+    const firstLink = profileDropdown.querySelector('a');
+    firstLink?.focus();
+  }
+}
+profileIcon.addEventListener('click', toggleDropdown);
+document.addEventListener('click', e => {
+  if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+    dropdownShown = false;
+    profileDropdown.classList.remove('show');
+    profileIcon.setAttribute('aria-expanded', 'false');
+  }
+});
+profileIcon.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    toggleDropdown();
+  }
+});
+profileDropdown.addEventListener('keydown', e => {
+  const focusableLinks = Array.from(profileDropdown.querySelectorAll('a'));
+  const currentIndex = focusableLinks.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    const nextIndex = (currentIndex + 1) % focusableLinks.length;
+    focusableLinks[nextIndex].focus();
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    const prevIndex = (currentIndex - 1 + focusableLinks.length) % focusableLinks.length;
+    focusableLinks[prevIndex].focus();
+  } else if (e.key === 'Escape') {
+    dropdownShown = false;
+    profileDropdown.classList.remove('show');
+    profileIcon.setAttribute('aria-expanded', 'false');
+    profileIcon.focus();
+  }
+});
+// ETA countdown
+document.addEventListener('DOMContentLoaded', () => {
+  const countdownElem = document.getElementById('countdown');
+  if (!countdownElem) return;
+  const etaDateStr = "{{ summary.arrival_date|default('') }}";
+  const etaTimeStr = "{{ summary.eta_time|default('') }}";
+  if (!etaDateStr || !etaTimeStr) {
+    countdownElem.textContent = 'Calculating...';
+    return;
+  }
+  const etaDateTime = new Date(`${etaDateStr}T${etaTimeStr}`);
+  function updateCountdown() {
+    const now = new Date();
+    const diff = etaDateTime - now;
+    if (diff <= 0) {
+      countdownElem.textContent = 'Arrived';
+      return;
+    }
+    const totalSec = Math.floor(diff / 1000);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    const parts = [];
+    if (h > 0) parts.push(h + ' hour' + (h > 1 ? 's' : ''));
+    if (m > 0) parts.push(m + ' minute' + (m > 1 ? 's' : ''));
+    if (h === 0) parts.push(s + ' second' + (s !== 1 ? 's' : ''));
+    countdownElem.textContent = parts.join(' ');
+    setTimeout(updateCountdown, 1000);
+  }
+  updateCountdown();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About InstaTrack - Interactive Version with Particles</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* --- BASE BODY WITH CANVAS BG --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #224168;
+}
+#bgCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1; /* background */
+    background: linear-gradient(270deg, #a3c9e7, #f7f9fb, #ffd6a3);
+    background-size: 600% 600%;
+    animation: bgAnimate 20s ease infinite;
+}
+@keyframes bgAnimate {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* --- CONTENT WRAPPER --- */
+.about-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    animation: fadeInSlideUp 1s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+    position: relative;
+    z-index: 2; /* above canvas */
+}
+@keyframes fadeInSlideUp {
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* --- TYPOGRAPHY --- */
+.about-title {
+    color: #245a8d;
+    font-weight: 800;
+    font-size: 3.2rem;
+    margin-bottom: 0.5rem;
+}
+.about-subtitle {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #3bbded;
+    margin-bottom: 1.3rem;
+}
+.about-desc {
+    font-size: 1.15rem;
+    color: #3a5577;
+    max-width: 800px;
+    margin: 1.2rem auto 3rem auto;
+    line-height: 1.7;
+}
+
+/* --- FEATURE CARDS (FLIP) --- */
+.feature-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 2rem;
+    margin: 0 auto 3rem auto;
+    max-width: 1200px;
+}
+.card { perspective: 1000px; }
+.card-inner {
+    position: relative;
+    width: 100%;
+    min-height: 320px; /* Ensures consistent card height */
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+.card.flip .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%; /* Important for consistent sizing of front and back */
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(79,120,168,0.12);
+    padding: 2rem;
+    box-sizing: border-box; /* Include padding in height/width */
+}
+.card-front {
+    background: linear-gradient(120deg, #e8f7ff 68%, #ffd6a38b 140%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.3s;
+}
+.card-front:hover { transform: translateY(-5px); }
+.card-back {
+    background: #fff;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Center content vertically */
+    padding: 2rem;
+    text-align: center;
+}
+
+/* --- ICONS WITH TOOLTIP --- */
+.icon {
+    font-size: 2.5rem;
+    margin-bottom: .8rem;
+    color: #3bbded;
+    position: relative;
+    cursor: pointer;
+}
+.icon:hover { animation: pulse 1s infinite; }
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+.icon[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: -30px;
+    left: 0;
+    background: #224168;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* --- TEXT --- */
+.card-title { font-size: 1.25rem; font-weight: 700; color: #224168; margin-bottom: .3rem; }
+.card-desc { font-size: 1.05rem; color: #38738a; line-height: 1.6; margin-bottom: 1.5rem; }
+.card-back p {
+    font-size: 1.05rem; 
+    color: #3a5577;
+    line-height: 1.6;
+    margin: 1rem 0;
+}
+
+/* --- BUTTON --- */
+.feature-btn {
+    margin-top: auto;
+    padding: 0.7rem 1.4rem;
+    background: linear-gradient(90deg, #3bbded 0%, #ffa950 100%);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex-shrink: 0; 
+}
+.feature-btn:hover {
+    background: linear-gradient(90deg, #ffa950 0%, #3bbded 100%);
+    box-shadow: 0 4px 12px rgba(59, 189, 237, 0.4);
+    transform: scale(1.05);
+}
+
+/* --- BACK SIDE EXTRAS --- */
+/* (These image-related styles are now less critical as most cards use icons) */
+.card-back .card-back-image {
+    width: 100%;
+    max-width: 200px;
+    max-height: 160px; 
+    height: auto;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    object-fit: contain; 
+}
+
+.card-back .phone-eta-image { /* This rule is now effectively unused if the image is removed */
+    max-width: 180px; 
+    max-height: 180px; 
+    width: auto; 
+    height: auto; 
+    object-fit: contain; 
+    margin-top: 0; 
+    margin-bottom: 0.5rem; 
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e8f7ff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+    flex-shrink: 0; 
+}
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #3bbded, #ffa950);
+    border-radius: 10px;
+    transition: width 2s ease;
+}
+
+/* --- BACK BUTTON --- */
+.back-btn {
+    display: inline-block;
+    margin: 3rem 0;
+    padding: 15px 36px;
+    background: linear-gradient(90deg, #3bbded 0%, #ffa950 100%);
+    color: white;
+    border-radius: 16px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.35rem;
+    transition: all 0.3s;
+    box-shadow: 0 8px 25px rgba(255, 169, 80, 0.7);
+}
+.back-btn:hover {
+    background: linear-gradient(90deg, #ffa950 0%, #3bbded 100%);
+    transform: translateY(-2px);
+}
+
+/* --- SCROLL ANIMATION --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .about-title { font-size: 2.4rem; }
+    .about-subtitle { font-size: 1.1rem; }
+    .about-desc { font-size: 1rem; }
+    .feature-cards { 
+        padding: 0 1rem; 
+        grid-template-columns: 1fr; 
+    }
+    .card-inner { min-height: 280px; } 
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<div class="about-container">
+    <div class="about-title">About InstaTrack</div>
+    <div class="about-subtitle">Smart & Simple Delivery Tracking</div>
+    <div class="about-desc">
+        InstaTrack empowers you to monitor deliveries in real time.<br>
+        Quickly track packages with live geolocation and machine learning ETA. 
+        Businesses and customers enjoy full transparency, intuitive dashboards, and rock-solid security.<br>
+        <br>
+        InstaTrack supports seamless integration with your existing systems, offers real-time notifications, and provides detailed analytics for continuous improvement. 
+        Our platform is scalable for businesses of all sizes, ensuring reliable performance and user-friendly experiences for everyone involved in the delivery process.
+    </div>
+
+    <div class="feature-cards">
+        
+        <div class="card fade-in">
+            <div class="card-inner">
+                <div class="card-front">
+                    <span class="icon" data-tooltip="Track in real-time"><i class="fa-solid fa-location-crosshairs"></i></span>
+                    <div class="card-title">Live Geolocation Tracking</div>
+                    <div class="card-desc">Track delivery vehicles in real time and follow routes directly on your dashboard.</div>
+                    <button class="feature-btn" onclick="flipCard(this)">Show More</button>
+                </div>
+                <div class="card-back">
+                    <i class="fa-solid fa-map-location-dot icon" style="font-size: 4rem; margin-bottom: 0;"></i> 
+                    <p>See live delivery routes, location accuracy, and dynamic map visualizations directly in your dashboard.</p>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                    <button class="feature-btn" onclick="flipCard(this)">Show Less</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-in">
+            <div class="card-inner">
+                <div class="card-front">
+                    <span class="icon" data-tooltip="AI-powered ETA"><i class="fa-solid fa-brain"></i></span>
+                    <div class="card-title">Machine Learning ETA</div>
+                    <div class="card-desc">Get dynamic, data-driven ETA predictions powered by ML algorithms.</div>
+                    <button class="feature-btn" onclick="flipCard(this)">Show More</button>
+                </div>
+                <div class="card-back">
+                    <i class="fa-solid fa-brain icon" style="font-size: 4rem; margin-bottom: 0;"></i> <p>Our intelligent ETA uses real-time travel, weather, and traffic data for maximum accuracy, ensuring precise delivery windows.</p>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                    <button class="feature-btn" onclick="flipCard(this)">Show Less</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-in">
+            <div class="card-inner">
+                <div class="card-front">
+                    <span class="icon" data-tooltip="Dashboard insights"><i class="fa-solid fa-gauge-high"></i></span>
+                    <div class="card-title">Fast & Intuitive Dashboards</div>
+                    <div class="card-desc">Crisp, easy-to-use interfaces for managers and customers.</div>
+                    <button class="feature-btn" onclick="flipCard(this)">Show More</button>
+                </div>
+                <div class="card-back">
+                    <i class="fa-solid fa-chart-line icon" style="font-size: 4rem; margin-bottom: 0;"></i>
+                    <p>Analyze all deliveries at a glance; search, filter, and manage visually to optimize routes and performance with minimal effort.</p>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                    <button class="feature-btn" onclick="flipCard(this)">Show Less</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-in">
+            <div class="card-inner">
+                <div class="card-front">
+                    <span class="icon" data-tooltip="Secure access"><i class="fa-solid fa-user-shield"></i></span>
+                    <div class="card-title">Secure & Reliable</div>
+                    <div class="card-desc">User authentication, OTP verification, and data privacy baked in.</div>
+                    <button class="feature-btn" onclick="flipCard(this)">Show More</button>
+                </div>
+                <div class="card-back">
+                    <i class="fa-solid fa-lock icon" style="font-size: 4rem; margin-bottom: 0;"></i>
+                    <p>With OTP-based access, secure password hashing, and end-to-end encrypted data, your information remains safe and private.</p>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                    <button class="feature-btn" onclick="flipCard(this)">Show Less</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">Back to Dashboard</a>
+</div>
+
+<script>
+// --- FLIP CARD ---
+function flipCard(btn) {
+    const card = btn.closest('.card');
+    card.classList.toggle('flip');
+    // Animate progress bar when showing back
+    const fill = card.querySelector('.progress-fill');
+    if (card.classList.contains('flip')) {
+        // Reset and then animate to 100%
+        fill.style.transition = 'none';
+        fill.style.width = "0%";
+        // Force a reflow/repaint
+        void fill.offsetWidth; 
+        fill.style.transition = 'width 2s ease';
+        fill.style.width = "100%";
+    } else {
+        fill.style.width = "0%";
+    }
+}
+
+// --- SCROLL ANIMATION ---
+window.addEventListener('scroll', checkFadeIn);
+window.addEventListener('load', checkFadeIn);
+
+function checkFadeIn() {
+    document.querySelectorAll('.fade-in').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 50 && rect.bottom > 50) { 
+            el.classList.add('visible');
+        } 
+    });
+}
+
+// --- PARTICLE BACKGROUND ---
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+
+function initializeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+initializeCanvas(); 
+
+let particles = [];
+if (ctx) {
+    for (let i = 0; i < 50; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 4 + 2,
+            dx: (Math.random() - 0.5) * 1,
+            dy: (Math.random() - 0.5) * 1,
+            color: `rgba(59,189,237,${Math.random()*0.6+0.3})`
+        });
+    }
+    animateParticles();
+}
+
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+    requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener('resize', initializeCanvas);
+</script>
+</body>
+</html>

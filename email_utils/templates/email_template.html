@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>InstaTrack Delivery Notification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f6f9fc;
+            padding: 20px;
+            color: #333;
+        }
+        .email-container {
+            max-width: 480px;
+            margin: auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #47a3da;
+        }
+        ul {
+            padding-left: 1em;
+        }
+        li {
+            margin: 10px 0;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 0.8em;
+            color: #888;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <h2>InstaTrack Delivery Notification</h2>
+        <p>Hello {{ username }},</p>
+        <p>Your delivery has been registered successfully with the following details:</p>
+        <ul>
+            <li><strong>Tracking Number:</strong> {{ tracking_number }}</li>
+            <li><strong>Origin:</strong> {{ origin }}</li>
+            <li><strong>Destination:</strong> {{ destination }}</li>
+            <li><strong>Service:</strong> {{ service }}</li>
+            <li><strong>Estimated Time of Arrival (ETA):</strong> {{ eta }}</li>
+        </ul>
+        <p>Thank you for choosing InstaTrack!</p>
+        <div class="footer">
+            InstaTrack Team<br />
+            Contact us at contact@instatrack.com
+        </div>
+    </div>
+</body>
+</html>

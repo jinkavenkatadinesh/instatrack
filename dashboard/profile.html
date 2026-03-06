@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>InstaTrack Profile</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #a3c9e7 0%, #f7f9fb 60%, #ffd6a3 100%);
+    color: #224168;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Glassmorphism Profile Container */
+.profile-container {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-radius: 22px;
+    border: 2px solid rgba(211, 234, 255, 0.6);
+    box-shadow: 0 12px 45px rgba(79, 120, 168, 0.35);
+    padding: 3rem 2.5rem;
+    width: 420px;
+    text-align: center;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    position: relative;
+    animation: fadeIn 1s ease-in-out;
+}
+.profile-container::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #389ee7, #ffa950);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.profile-container:hover::before {
+    opacity: 1;
+}
+.profile-container:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 60px rgba(79, 120, 168, 0.55);
+}
+
+/* Profile Image with Animated Ring */
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    position: relative;
+    margin: 0 auto 1.5rem auto;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #389ee7;
+    color: white;
+    font-size: 2.4rem;
+    font-weight: 700;
+    box-shadow: 0 6px 15px rgba(56, 158, 231, 0.4);
+}
+.profile-pic::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    padding: 5px;
+    background: conic-gradient(#389ee7, #ffa950, #389ee7);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    animation: spin 6s linear infinite;
+}
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Title */
+.profile-container h2 {
+    margin-bottom: 2rem;
+    color: #2d6ca6;
+    font-weight: 700;
+    font-size: 2.2rem;
+    letter-spacing: 0.06em;
+    position: relative;
+    animation: slideDown 0.8s ease;
+}
+.profile-container h2::after {
+    content: "";
+    width: 70px;
+    height: 3px;
+    background: #389ee7;
+    display: block;
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
+
+/* Form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.7rem;
+    align-items: flex-start;
+}
+
+/* Inputs */
+label {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #2972bd;
+    margin-bottom: 0.3rem;
+    display: block;
+    transition: color 0.3s ease;
+}
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1.05rem;
+    border-radius: 12px;
+    border: 1.5px solid #aad4fa;
+    background: rgba(243, 249, 255, 0.9);
+    color: #244072;
+    outline: none;
+    transition: all 0.3s ease, transform 0.2s ease;
+}
+input[type="text"]:focus {
+    border-color: #ffa950;
+    background: #fff8ef;
+    box-shadow: 0 0 12px rgba(255, 169, 80, 0.5);
+    transform: scale(1.02);
+}
+input[type="email"] {
+    background-color: #e6eaea;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Buttons Row */
+.button-row {
+    margin-top: 2rem;
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    width: 100%;
+}
+.button-row a, 
+.button-row button {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    line-height: 44px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    color: white;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+.button-row a {
+    background: #389ee7;
+}
+.button-row button {
+    background: linear-gradient(90deg, #3bbded 0%, #ffa950 100%);
+    border: none;
+}
+
+/* Ripple Effect */
+.button-row a::after, 
+.button-row button::after {
+    content: "";
+    position: absolute;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    transform: scale(0);
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    transition: transform 0.5s, opacity 0.8s;
+    z-index: -1;
+}
+.button-row a:active::after, 
+.button-row button:active::after {
+    transform: scale(2.5);
+    opacity: 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .profile-container {
+        width: 100%;
+        padding: 2rem;
+    }
+    .button-row {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+<div class="profile-container" role="main">
+    <div class="profile-pic">
+        {% if user.profile_pic %}
+            <img src="{{ user.profile_pic }}" alt="Profile Picture">
+        {% else %}
+            {{ user.name[0]|upper }}
+        {% endif %}
+    </div>
+
+    <h2>My Profile</h2>
+    <form method="POST" action="{{ url_for('profile') }}">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" value="{{ user.name }}" required aria-required="true" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ user.email }}" readonly disabled />
+
+        <div class="button-row">
+            <button type="submit" aria-label="Update Profile">Update Profile</button>
+            <a href="{{ url_for('login') }}" aria-label="Logout">Logout</a>
+            <a href="{{ url_for('dashboard') }}" aria-label="Back to Dashboard">Back to Dashboard</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

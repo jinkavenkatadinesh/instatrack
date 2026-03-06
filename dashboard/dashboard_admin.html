@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>InstaTrack Admin Delivery Input</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+<div class="container">
+    <h2>InstaTrack Admin Delivery Input</h2>
+    <form method="POST" class="form" autocomplete="off">
+        <label>Enter origin (latitude,longitude OR city):<br/>
+            <input type="text" name="origin" required autocomplete="off" value="{{ request.form.origin | default('') }}" />
+        </label>
+        <label>Enter destination (latitude,longitude OR city):<br/>
+            <input type="text" name="destination" required autocomplete="off" value="{{ request.form.destination | default('') }}" />
+        </label>
+        <label>Delivery Service:<br/>
+            <select name="delivery_service" required>
+                <option value="Food Delivery" {% if request.form.delivery_service == 'Food Delivery' %}selected{% endif %}>Food Delivery</option>
+                <option value="Amazon Services" {% if request.form.delivery_service == 'Amazon Services' %}selected{% endif %}>Amazon Services</option>
+                <option value="Uber" {% if request.form.delivery_service == 'Uber' %}selected{% endif %}>Uber</option>
+            </select>
+        </label>
+        <label>Weather:<br/>
+            <input type="text" name="weather" value="{{ request.form.weather | default('Clear') }}" />
+        </label>
+        <label>Traffic Level:<br/>
+            <input type="text" name="traffic_level" value="{{ request.form.traffic_level | default('Medium') }}" />
+        </label>
+        <label>Time of Day:<br/>
+            <input type="text" name="time_of_day" value="{{ request.form.time_of_day | default('Evening') }}" />
+        </label>
+        <label>Vehicle Type:<br/>
+            <input type="text" name="vehicle_type" value="{{ request.form.vehicle_type | default('Bike') }}" />
+        </label>
+        <label>Preparation Time (minutes):<br/>
+            <input type="number" name="preparation_time" step="0.1" value="{{ request.form.preparation_time | default('15') }}" />
+        </label>
+        <label>Courier Experience (years):<br/>
+            <input type="number" name="courier_experience" step="0.1" value="{{ request.form.courier_experience | default('3') }}" />
+        </label>
+        <button type="submit">Submit Delivery</button>
+    </form>
+
+    {% if summary %}
+    <pre class="summary-output">
+Tracking Number: {{ summary.tracking_number | default('') }}
+Origin coordinates: ({{ summary.origin_coordinates[0] | default('') }}, {{ summary.origin_coordinates[1] | default('') }})
+Destination coordinates: ({{ summary.destination_coordinates[0] | default('') }}, {{ summary.destination_coordinates[1] | default('') }})
+Predicted ETA delivery duration: {{ summary.predicted_eta_str | default('') }}
+Route Summary:
+Start Time: {{ summary.start_time | default('') }}
+Estimated Arrival Time: {{ summary.eta_time | default('') }}
+Distance: {{ summary.distance_km | default('') }}
+Travel Time: {{ summary.travel_time_str | default('') }}
+Inserted origin GPS update into database.
+Delivery status updated to 'in_progress' in database.
+    </pre>
+
+    <form method="POST" action="{{ url_for('complete_delivery', delivery_id=summary.delivery_id) }}">
+        <button type="submit" class="complete-btn">Complete Delivery</button>
+    </form>
+    {% endif %}
+</div>
+</body>
+</html>

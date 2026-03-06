@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Delivery Feedback</title>
+<style>
+  body { font-family: 'Poppins', sans-serif; background: #f0f4f8; margin: 0; padding: 0; }
+  .container {
+    max-width: 400px;
+    margin: 100px auto;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  h2 { margin-bottom: 25px; color: #2972d8; }
+  .stars {
+    direction: rtl;
+    unicode-bidi: bidi-override;
+    display: flex;
+    justify-content: center;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+  }
+  .stars input { display: none; }
+  .stars label {
+    color: #bbb;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    user-select: none;
+  }
+  .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label {
+    color: #ffa500;
+  }
+  textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 80px;
+    border-radius: 6px;
+    border: 1px solid #aad4fa;
+    padding: 8px 10px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+  }
+  button {
+    width: 100%;
+    background: linear-gradient(90deg, #3bbded 0%, #ffa950 100%);
+    border: none;
+    padding: 12px 0;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: linear-gradient(90deg, #ffa950 0%, #3bbded 100%);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h2>Rate Your Delivery</h2>
+    <form method="post">
+      <div class="stars">
+        <input type="radio" id="star5" name="star" value="5" /><label for="star5">&#9733;</label>
+        <input type="radio" id="star4" name="star" value="4" /><label for="star4">&#9733;</label>
+        <input type="radio" id="star3" name="star" value="3" /><label for="star3">&#9733;</label>
+        <input type="radio" id="star2" name="star" value="2" /><label for="star2">&#9733;</label>
+        <input type="radio" id="star1" name="star" value="1" /><label for="star1">&#9733;</label>
+      </div>
+      <textarea name="comments" placeholder="Additional comments (optional)"></textarea>
+      <button type="submit">Submit Feedback</button>
+    </form>
+  </div>
+</body>
+</html>

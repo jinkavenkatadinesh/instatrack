@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verify OTP - InstaTrack</title>
+<style>
+  body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #a3c9e7 0%, #f7f9fb 60%, #ffd6a3 100%);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .otp-wrapper {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px #afcbe421, 0 4px 14px #ffd6a331;
+    padding: 2.5rem 2rem;
+    max-width: 410px;
+    width: 100%;
+    text-align: center;
+  }
+  h2 {
+    color: #2976bd;
+    font-weight: 700;
+    margin-bottom: 2rem;
+  }
+  form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #2976bd;
+    font-weight: 600;
+    text-align: left;
+  }
+  input[type="email"], input[type="text"] {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1.1rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1.5px solid #aad4fa;
+    background: #f3f9ff;
+    color: #244072;
+    outline: none;
+    transition: border-color 0.24s;
+  }
+  input[type="text"]:focus {
+    border-color: #ffa950;
+    background: #fff8ef;
+  }
+  button {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(90deg, #3bbded 0%, #ffa950 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.13rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    box-shadow: 0 2px 12px #d0e6fa22;
+    letter-spacing: 0.02em;
+    transition: background 0.18s;
+  }
+  button:hover {
+    background: linear-gradient(90deg, #ffa950 0%, #3bbded 100%);
+  }
+  .info-text {
+    color: #389ee7;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+</style>
+</head>
+<body>
+<div class="otp-wrapper">
+  <h2>OTP Verification</h2>
+  <p class="info-text">An OTP has been sent to your registered email.<br>Please enter it below to complete registration.</p>
+  <form method="POST" action="{{ url_for('verify_otp') }}">
+    <label for="email">Email <span style="color:#ffa950;">*</span></label>
+    <input type="email" id="email" name="email" value="{{ email }}" readonly required />
+
+    <label for="otp">Enter OTP <span style="color:#ffa950;">*</span></label>
+    <input type="text" id="otp" name="otp" maxlength="6" pattern="\d{6}" required placeholder="6-digit OTP" />
+
+    <button type="submit">Verify</button>
+  </form>
+</div>
+</body>
+</html>
